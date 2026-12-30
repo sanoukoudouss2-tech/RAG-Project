@@ -31,10 +31,11 @@ FICHIER_TOKENIZER = "onnx/tokenizer.json"
 LONGUEUR_MAX = 512
 DIMENSION = 384
 
-# Réglages de génération (identiques à config.yaml)
+# Réglages de génération. MAX_TOKENS est plus grand que dans config.yaml : les modèles
+# Gemini actuels raisonnent avant de répondre, ce qui peut consommer une partie de la limite.
 TEMPERATURE = 0.0
-MAX_TOKENS = 800
-MODELE_DEFAUT = "gemini-2.5-flash"
+MAX_TOKENS = 4096
+MODELE_DEFAUT = "gemini-3.8-flash"
 BASE_URL_DEFAUT = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
 
@@ -335,6 +336,8 @@ def _completion(llm, modele: str, messages: list[dict], json_mode: bool = True):
         "temperature": TEMPERATURE,
         "max_tokens": MAX_TOKENS,
     }
+    if modele.startswith("gemini"):
+        kwargs["reasoning_effort"] = "low"   # raisonnement court : réponse plus rapide
     if json_mode:
         kwargs["response_format"] = {"type": "json_object"}
     return llm.chat.completions.create(**kwargs)

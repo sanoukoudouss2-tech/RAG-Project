@@ -23,16 +23,16 @@ modèle de langage est appelé via son endpoint compatible OpenAI (Gemini par d�
    git init
    git add .
    git commit -m "Assistant RAG appel d'offres — Streamlit Cloud"
-   git remote add origin https://github.com/<vous>/<dépôt>.git
+   git remote add origin https://github.com/sanoukoudouss2-tech/RAG-Project.git
    git push -u origin main
    ```
 2. Aller sur **https://share.streamlit.io**, se connecter avec GitHub.
-3. **New app** → choisir le dépôt, la branche `main`, le dossier `.` (racine),
-   le fichier principal `app.py`.
-4. Dans **Settings → Secrets**, ajouter la clé Gemini (obligatoire) :
+3. **Create app** → dépôt `sanoukoudouss2-tech/RAG-Project`, branche `main`,
+   fichier principal `app.py`. Dans **Advanced settings**, choisir **Python 3.12**.
+4. Toujours dans **Advanced settings** (ou plus tard dans **Settings → Secrets**), ajouter la clé Gemini (obligatoire) :
    ```toml
    GEMINI_API_KEY = "AIza..."        # https://aistudio.google.com/apikey
-   # LLM_MODEL = "gemini-2.5-flash"  # optionnel
+   # LLM_MODEL = "gemini-3.8-flash"  # optionnel
    ```
 5. **Deploy**. Le premier démarrage télécharge le modèle d'embedding E5
    (~120 Mo) depuis Hugging Face, puis l'app est utilisable.
