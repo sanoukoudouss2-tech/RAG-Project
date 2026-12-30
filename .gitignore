@@ -1,0 +1,12 @@
+# Ne jamais commiter les secrets locaux
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

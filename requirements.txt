@@ -1,0 +1,9 @@
+# Assistant RAG — appel d'offres 02/F/2023 (déploiement Streamlit Cloud)
+# Versions alignées sur le projet local (TP3-EMI/support/requirements.txt).
+streamlit==1.68.0
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface-hub==2.8.0
+pydantic==2.14.4
+openai==3.74.1
